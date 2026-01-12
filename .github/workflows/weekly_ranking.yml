@@ -1,0 +1,42 @@
+name: Weekly Fund Ranking
+
+# When to run this workflow
+on:
+  schedule:
+    # Runs every Monday at 9 AM UTC (uses cron syntax)
+    - cron: '0 9 * * 1'
+  
+  # Also allow manual running from GitHub website
+  workflow_dispatch:
+
+jobs:
+  rank-funds:
+    runs-on: ubuntu-latest
+    
+    steps:
+    # Step 1: Get the code
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    # Step 2: Set up Python
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.12'
+    
+    # Step 3: Install required packages
+    - name: Install dependencies
+      run: |
+        pip install -r requirements.txt
+    
+    # Step 4: Run our automation script
+    - name: Run weekly pipeline
+      run: |
+        python scripts/run_weekly.py
+    
+    # Step 5: Save the results
+    - name: Upload results
+      uses: actions/upload-artifact@v3
+      with:
+        name: fund-rankings
+        path: outputs/

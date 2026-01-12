@@ -1,0 +1,16 @@
+# Minimum requirements for a fund to be considered
+
+minimum_history_months: 1
+# Why: Can't judge a fund on just a few months - was 12
+
+minimum_aum_millions: 10
+# Why: Very small funds can disappear or have unreliable returns - was 50
+
+maximum_management_fee_percent: 2.0
+# Why: Fixed income funds shouldn't be expensive
+
+must_accept_new_investors: true
+# Why: Can't recommend a fund that's closed
+
+minimum_liquidity_days: 30
+# Why: Some profiles need fast access to money (we filter further by profile)

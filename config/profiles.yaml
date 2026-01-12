@@ -1,0 +1,43 @@
+# Customer profiles with different scoring weights
+
+conservative:
+  description: "Safety first - retirees, risk-averse savers"
+  max_acceptable_drawdown: -5.0
+  max_acceptable_volatility: 3.0
+  min_liquidity_days: 5
+  
+  weights:
+    low_drawdown: 0.30      # Reduced from 35%
+    low_volatility: 0.20    # Keep
+    consistency: 0.20       # Keep
+    returns: 0.15           # ADD THIS! (was 0%)
+    low_fees: 0.10          # Reduced from 15%
+    liquidity: 0.05         # Reduced from 10%
+
+balanced:
+  description: "Good returns with manageable risk"
+  max_acceptable_drawdown: -10.0
+  max_acceptable_volatility: 5.0
+  min_liquidity_days: 15
+  
+  weights:
+    returns: 0.25
+    low_drawdown: 0.25
+    consistency: 0.20
+    low_volatility: 0.15
+    low_fees: 0.10
+    liquidity: 0.05
+
+aggressive:
+  description: "Maximize returns within fixed income"
+  max_acceptable_drawdown: -15.0
+  max_acceptable_volatility: 8.0
+  min_liquidity_days: 30
+  
+  weights:
+    returns: 0.45
+    low_drawdown: 0.20
+    consistency: 0.15
+    low_volatility: 0.10
+    low_fees: 0.05
+    liquidity: 0.05
