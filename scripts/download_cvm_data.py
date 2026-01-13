@@ -93,23 +93,12 @@ def download_and_extract_cvm(year_month):
         return None
 
 def get_available_months(lookback_months=18):
-    """
-    Generate list of year-months to try downloading.
-    Goes back from January 2025.
     
-    Args:
-        lookback_months: How many months to look back
-    
-    Returns:
-        List of YYYYMM strings
-    """
     months = []
     
-    # Start from January 2025 (latest available as of now)
-    start = datetime(2025, 1, 1)
+    start = datetime.now()  
     
     for i in range(lookback_months):
-        # Go backwards month by month
         target = start - timedelta(days=30 * i)
         year_month = target.strftime('%Y%m')
         months.append(year_month)
